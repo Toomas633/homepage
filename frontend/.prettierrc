@@ -9,5 +9,13 @@
 	"arrowParens": "always",
 	"semi": false,
 	"printWidth": 80,
-	"endOfLine": "crlf"
+	"endOfLine": "crlf",
+	"overrides": [
+		{
+			"files": "components.d.ts",
+			"options": {
+				"endOfLine": "lf"
+			}
+		}
+	]
 }

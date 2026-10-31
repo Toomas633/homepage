@@ -78,6 +78,8 @@ nginx.conf text eol=lf
 *.mov binary
 *.avi binary
 
+frontend/components.d.ts text eol=lf
+
 # Other
 *.exe binary
 *.dll binary

@@ -27,6 +27,7 @@
 	"files.exclude": {
 		"**/node_modules": false,
 		"**/dist": false
-	}
+	},
+	"js/ts.experimental.useTsgo": false
   }
 }

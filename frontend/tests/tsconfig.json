@@ -1,0 +1,15 @@
+{
+	"extends": "../tsconfig.json",
+	"compilerOptions": {
+		"types": ["vite/client", "node", "vitest/globals"]
+	},
+	"include": [
+		"**/*.ts",
+		"../src/**/*.ts",
+		"../src/**/*.d.ts",
+		"../src/**/*.vue",
+		"../components.d.ts",
+		"../typed-router.d.ts"
+	],
+	"exclude": []
+}
