@@ -52,10 +52,7 @@ export default function useCookieMixin() {
 	}
 
 	function readConsentCookie():
-		| Consent
-		| 'acceptedAll'
-		| 'declined'
-		| undefined {
+		Consent | 'acceptedAll' | 'declined' | undefined {
 		const raw = cookies.get(COOKIE_KEY)
 		if (!raw) return undefined
 

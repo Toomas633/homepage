@@ -26,9 +26,7 @@ export default function useThemeMixin() {
 
 	function checkThemeStorage() {
 		const stored = localStorage.getItem(STORAGE_KEY) as
-			| 'darkTheme'
-			| 'lightTheme'
-			| null
+			'darkTheme' | 'lightTheme' | null
 		if (stored === 'darkTheme' || stored === 'lightTheme') {
 			apply(stored)
 		}

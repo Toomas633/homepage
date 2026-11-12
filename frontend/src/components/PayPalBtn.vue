@@ -1,9 +1,9 @@
 <template>
 	<v-btn
 		v-if="isBtn"
-		class="mx-2"
 		color="blue"
-		size="medium"
+		icon
+		size="small"
 		variant="plain"
 		aria-label="PayPal link"
 		@click="showPayPal">

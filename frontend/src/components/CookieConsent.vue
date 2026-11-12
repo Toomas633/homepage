@@ -1,5 +1,4 @@
 <template>
-	<CookieButton @reopen-selection="dialogVisible = true" />
 	<CookieBanner
 		v-if="bannerVisible"
 		@update:visible="bannerVisible = $event"
@@ -10,12 +9,11 @@
 </template>
 <script setup lang="ts">
 import { ref, onMounted, watch } from 'vue'
-import CookieButton from './cookies/CookieButton.vue'
 import useCookieMixin from '@/helpers/cookieMixin'
 import isBotUserAgent from '@/helpers/isBot'
 import { useRouter } from 'vue-router'
 
-const dialogVisible = ref(false)
+const dialogVisible = defineModel<boolean>('dialogVisible', { required: true })
 const bannerVisible = ref(false)
 
 const {

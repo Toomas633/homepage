@@ -1,9 +1,9 @@
 <template>
 	<v-app :style="rootStyle">
-		<AppNavbar />
+		<AppNavbar @open-cookie-preferences="cookiePreferencesOpen = true" />
 		<v-main ref="mainElement" class="pb-12">
 			<router-view />
-			<CookieConsent />
+			<CookieConsent v-model:dialog-visible="cookiePreferencesOpen" />
 			<MessagePopup />
 		</v-main>
 	</v-app>
@@ -17,6 +17,7 @@ import { isMobile } from '@basitcodeenv/vue3-device-detect'
 
 const mainElement = ref<InstanceType<typeof VMain>>()
 const hasScrollbar = ref(false)
+const cookiePreferencesOpen = ref(false)
 
 const { checkThemeStorage } = useThemeMixin()
 

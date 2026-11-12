@@ -15,7 +15,6 @@ declare module 'vue' {
     ButtonCard: typeof import('./src/components/ButtonCard.vue')['default']
     CodeBlock: typeof import('./src/components/CodeBlock.vue')['default']
     CookieBanner: typeof import('./src/components/cookies/CookieBanner.vue')['default']
-    CookieButton: typeof import('./src/components/cookies/CookieButton.vue')['default']
     CookieConsent: typeof import('./src/components/CookieConsent.vue')['default']
     CookieDialog: typeof import('./src/components/cookies/CookieDialog.vue')['default']
     CopyButton: typeof import('./src/components/CopyButton.vue')['default']

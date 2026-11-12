@@ -31,6 +31,7 @@ This is a modern Vue.js 3 single-page application (SPA) built with:
 - **SEO Optimized**: Automatic sitemap generation and meta tags
 - **Performance**: Image compression, Brotli compression, and lazy loading
 - **Accessibility**: WCAG compliant with proper ARIA labels
+- **Cookie Preferences**: Use the cookie icon below the theme toggle in the sidebar to review or change your choices
 
 ## 📋 Requirements
 
