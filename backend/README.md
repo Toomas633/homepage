@@ -20,6 +20,8 @@ Backend API server for Toomas633's projects homepage. A Node.js Express server t
 - **Docker**: Optional, for containerized deployment
 - **SMTP Server**: For email functionality
 
+Development uses TypeScript `~6.0.3` to stay within the `@typescript-eslint` supported range (`>=4.8.4 <6.1.0`). Keep this constraint until the lint tooling supports newer TypeScript versions; do not bypass peer-dependency checks with `--force` or `--legacy-peer-deps`.
+
 ### Platform Support
 
 | Platform | Docker Support |

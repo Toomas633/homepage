@@ -3,7 +3,7 @@
 > Vue.js 3 + TypeScript frontend for Toomas633's personal projects homepage (v4.5.0)
 
 [![Vue.js](https://img.shields.io/badge/Vue.js-3.5.34-4FC08D?style=flat&logo=vue.js&logoColor=white)](https://vuejs.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-6.0.3-3178C6?style=flat&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-7.0.2-3178C6?style=flat&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Vite](https://img.shields.io/badge/Vite-8.0.14-646CFF?style=flat&logo=vite&logoColor=white)](https://vitejs.dev/)
 [![Vuetify](https://img.shields.io/badge/Vuetify-4.0.7-1867C0?style=flat&logo=vuetify&logoColor=white)](https://vuetifyjs.com/)
 
@@ -29,7 +29,7 @@ This is a modern Vue.js 3 single-page application (SPA) built with:
 - **Contact Form**: Integrated email contact functionality
 - **Code Highlighting**: Syntax highlighting for code examples
 - **SEO Optimized**: Automatic sitemap generation and meta tags
-- **Performance**: Image compression, Brotli compression, and lazy loading
+- **Performance**: Build-time image optimization with Sharp and SVGO, Brotli compression, and lazy loading
 - **Accessibility**: WCAG compliant with proper ARIA labels
 - **Cookie Preferences**: Use the cookie icon below the theme toggle in the sidebar to review or change your choices
 
@@ -70,6 +70,13 @@ npm run dev
 
 # Open http://localhost:5173
 ```
+
+### TypeScript tooling
+
+`npm run tsc -- --version` reports the native TypeScript 7 compiler, installed
+as `typescript-native`. ESLint and `npm run type-check` still use TypeScript 6
+because they need its JavaScript compiler API. Use `npm run type-check` to
+check Vue single-file components.
 
 ### Available Scripts
 

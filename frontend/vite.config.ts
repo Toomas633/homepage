@@ -4,12 +4,11 @@ import vue from '@vitejs/plugin-vue'
 import vuetify, { transformAssetUrls } from 'vite-plugin-vuetify'
 import compression from 'vite-plugin-compression'
 import { constants } from 'node:zlib'
-import viteImagemin from 'vite-plugin-imagemin'
 import { ViteImageOptimizer } from 'vite-plugin-image-optimizer'
 import vueDevTools from 'vite-plugin-vue-devtools'
 import Components from 'unplugin-vue-components/vite'
-import { createSitemapPlugin } from './plugins/sitemap-plugin'
-import pkg from './package.json'
+import { createSitemapPlugin } from './plugins/sitemap-plugin.ts'
+import pkg from './package.json' with { type: 'json' }
 
 export default defineConfig(({ command, mode }): UserConfig => {
 	const version = pkg.version || '0.0.0'
@@ -41,16 +40,9 @@ export default defineConfig(({ command, mode }): UserConfig => {
 				jpg: { quality: 90, progressive: true },
 				jpeg: { quality: 90, progressive: true },
 				webp: { lossless: true, quality: 100 },
-				avif: { lossless: false, quality: 12, speed: 6 },
+				avif: { lossless: false, quality: 12 },
 				cache: true,
 				cacheLocation: '.cache/image-optimizer',
-			}),
-			viteImagemin({
-				webp: { quality: 100, method: 6 },
-				mozjpeg: { quality: 90, progressive: true },
-				pngquant: { quality: [0.9, 0.95] },
-				optipng: { optimizationLevel: 5 },
-				svgo: { plugins: [{ name: 'preset-default' }] },
 			}),
 			createSitemapPlugin('https://toomas633.com'),
 		],

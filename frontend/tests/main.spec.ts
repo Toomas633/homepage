@@ -31,7 +31,7 @@ vi.mock('@basitcodeenv/vue3-device-detect', () => ({
 	default: {},
 }))
 
-vi.mock('@vueuse/head', () => ({
+vi.mock('@unhead/vue/client', () => ({
 	createHead: vi.fn(() => ({})),
 }))
 
@@ -132,7 +132,7 @@ describe('main.ts', () => {
 		const mockHead = {}
 
 		const { createApp } = await import('vue')
-		const { createHead } = await import('@vueuse/head')
+		const { createHead } = await import('@unhead/vue/client')
 
 		vi.mocked(createApp).mockReturnValue(
 			mockApp as unknown as ReturnType<typeof createApp>

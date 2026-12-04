@@ -84,13 +84,13 @@ describe('Swagger Configuration', () => {
 
 		it('should have proper schema properties for email request', () => {
 			const emailSchema = swaggerSpec.components?.schemas?.EmailRequest
-			expect(emailSchema).toBeDefined()
-			if (emailSchema && 'properties' in emailSchema) {
-				expect(emailSchema.properties).toBeDefined()
-				expect(emailSchema.properties.from).toBeDefined()
-				expect(emailSchema.properties.message).toBeDefined()
-				expect(emailSchema.properties.project).toBeDefined()
-			}
+			const properties =
+				emailSchema && 'properties' in emailSchema
+					? emailSchema.properties
+					: undefined
+			expect(properties?.from).toBeDefined()
+			expect(properties?.message).toBeDefined()
+			expect(properties?.project).toBeDefined()
 		})
 
 		it('should have health endpoint with 200 response defined', () => {

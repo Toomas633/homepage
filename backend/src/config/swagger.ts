@@ -1,8 +1,7 @@
-import swaggerJsdoc from 'swagger-jsdoc'
-import type { Options, SwaggerDefinition } from 'swagger-jsdoc'
+import { load } from 'js-yaml'
 import fs from 'node:fs'
 import path from 'node:path'
-import yaml from 'js-yaml'
+import type { OpenAPIV3 } from 'openapi-types'
 
 const moduleDirname = (() => {
 	if (typeof __dirname !== 'undefined') {
@@ -26,20 +25,15 @@ const readYamlFileFromKnownLocations = (fileName: string): string => {
 	throw new Error(`Swagger file '${fileName}' not found. Tried: ${yamlPath}`)
 }
 
-const swaggerDefinition = yaml.load(
+const swaggerDefinition = load(
 	readYamlFileFromKnownLocations('swagger.yaml')
-) as SwaggerDefinition
+) as Omit<OpenAPIV3.Document, 'paths'>
 
-const swaggerPaths = yaml.load(
+const swaggerPaths = load(
 	readYamlFileFromKnownLocations('swagger-paths.yaml')
-) as { paths: Record<string, unknown> }
+) as Pick<OpenAPIV3.Document, 'paths'>
 
-const options: Options = {
-	definition: {
-		...swaggerDefinition,
-		...swaggerPaths,
-	},
-	apis: [],
+export const swaggerSpec: OpenAPIV3.Document = {
+	...swaggerDefinition,
+	...swaggerPaths,
 }
-
-export const swaggerSpec = swaggerJsdoc(options) as swaggerJsdoc.OAS3Definition

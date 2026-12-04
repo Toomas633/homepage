@@ -4,7 +4,7 @@ import Router from './router'
 import Vuetify from './plugins/vuetify'
 import VueCookies from 'vue-cookies'
 import VueDeviceDetect from '@basitcodeenv/vue3-device-detect'
-import { createHead } from '@vueuse/head'
+import { createHead } from '@unhead/vue/client'
 
 if (globalThis.window !== undefined) {
 	const loadLeafletCSS = () => {

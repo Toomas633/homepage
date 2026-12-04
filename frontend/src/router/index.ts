@@ -1,5 +1,5 @@
 import { createRouter, createWebHistory, RouteRecordRaw } from 'vue-router'
-import { useHead } from '@vueuse/head'
+import { useHead } from '@unhead/vue'
 import { projectRoutes } from './projects'
 import { mainRoutes } from './main'
 import { demoRoutes } from './demos'
