@@ -19,10 +19,10 @@ jobs:
       contents: read
     steps:
       - name: Checkout code
-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
+        uses: actions/checkout@v7
 
       - name: Set up Node.js
-        uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6
+        uses: actions/setup-node@v7
         with:
           node-version: '24'
 
@@ -52,7 +52,7 @@ jobs:
           cp frontend/coverage/lcov.info .stage/frontend/coverage/ 2>/dev/null || true
 
       - name: Upload reports
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        uses: actions/upload-artifact@v7
         with:
           name: frontend-reports
           path: ${{ github.workspace }}/.stage
@@ -66,10 +66,10 @@ jobs:
       contents: read
     steps:
       - name: Checkout code
-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
+        uses: actions/checkout@v7
 
       - name: Set up Node.js
-        uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6
+        uses: actions/setup-node@v7
         with:
           node-version: '24'
 
@@ -96,7 +96,7 @@ jobs:
           cp backend/coverage/lcov.info .stage/backend/coverage/ 2>/dev/null || true
 
       - name: Upload reports
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        uses: actions/upload-artifact@v7 
         with:
           name: backend-reports
           path: ${{ github.workspace }}/.stage
@@ -110,7 +110,7 @@ jobs:
       contents: read
     steps:
       - name: Checkout code
-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
+        uses: actions/checkout@v7
 
       - name: Install hadolint
         run: |
@@ -130,7 +130,7 @@ jobs:
           cp .reports/hadolint-root.json .stage/.reports/ 2>/dev/null || true
 
       - name: Upload reports
-        uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7
+        uses: actions/upload-artifact@v7
         with:
           name: hadolint-reports
           path: ${{ github.workspace }}/.stage
@@ -141,26 +141,28 @@ jobs:
   sonar:
     needs: [scan-frontend, scan-backend, lint-dockerfiles]
     runs-on: ubuntu-latest
-    # SONAR_TOKEN is not available for workflows triggered from forked PRs,
-    # so skip analysis in that case rather than failing.
+    # Forked PRs cannot request an OIDC token for secretless Sonar
+    # authentication, so skip analysis in that case rather than failing.
     if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     permissions:
       contents: read
+      id-token: write
       pull-requests: write
     steps:
       - name: Checkout code
-        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
       - name: Download reports
-        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8
+        uses: actions/download-artifact@v8 
         with:
           pattern: '*-reports'
           merge-multiple: true
           path: ${{ github.workspace }}
 
+      - name: Authenticate to SonarQube Cloud
+        uses: SonarSource/sonarqube-auth-action@b372e2c2930aadfcc4f4399446da1e12772709ad #v1.2
+
       - name: Run SonarQube Analysis
-        uses: SonarSource/sonarqube-scan-action@7006c4492b2e0ee0f816d36501671557c97f5995 # v8
-        env:
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        uses: SonarSource/sonarqube-scan-action@70bad232163b09d998ea0707ee80c0ec80798c16 #v8.5.1
